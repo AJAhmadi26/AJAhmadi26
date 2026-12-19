@@ -1,6 +1,6 @@
 <h1 align="center">AJ Ahmadi</h1>
 <p align="center">
-  Biomedical + Computer Engineering @ Georgia Tech &nbsp;·&nbsp; working toward surgical robotics
+  Computer + Biomedical Engineering @ Georgia Tech &nbsp;·&nbsp; working toward surgical robotics
 </p>
 
 ---
@@ -10,14 +10,14 @@ I build systems that sit where software meets the body and the physical world: c
 ## Featured projects
 
 ### 🫁 [BreathComm](https://github.com/AJAhmadi26/BreathComm) — breath-coded communication from wearable sensors
-*Team project, BMED 3110 · Python, PyQt5, NumPy/SciPy, scikit-learn, Arduino*
+*Team project · Python, PyQt5, NumPy/SciPy, scikit-learn, Arduino*
 
 A wearable interface that lets someone "say" one of eight words (YES, NO, HELP, WATER, …) by breathing a three-breath pattern, aimed at patients who keep voluntary breathing after losing speech and movement. Words are decoded from a respiratory belt and surface EMG using per-participant breath templates and a late-fusion hybrid model whose sensor weighting is learned by nested cross-validation. Evaluated with leave-one-round-out testing across 17 participants (408 held-out words per sensor setup).
 
 ### 🔐 [Face-Verified Door Latch Controller](https://github.com/AJAhmadi26/face-detection-gated-latch-controller) — computer vision to a physical lock
-*Python, OpenCV, Arduino (serial), SolidWorks*
+*Python, OpenCV, Arduino, serial communication, SolidWorks*
 
-End-to-end system that verifies a face on camera and drives a rack-and-pinion latch through an Arduino. Built around composition (`VideoSource`, `FaceRecognizer`, `LatchController`, `AccessLogger`) so each stage can be tested and swapped independently, with Python as the single source of truth over a bidirectional serial link and a fail-secure state machine. Includes actuator characterization that separated effective pitch radius from mesh-lash take-up, and a measured verdict that the original servo couldn't carry a real door latch.
+A camera-to-latch system that unlocks a door for an authorized face and stays locked for everyone else. Recognition runs on a live camera feed in Python and OpenCV, with its accept threshold tuned against measured false-accept and false-reject rates. The latch is a rack-and-pinion mechanism I designed in SolidWorks, sized from force calculations and validated by characterizing the actuator against the design. Connecting the two is a serial protocol with the Arduino that tracks the latch's real state at every step, so a recognition result only becomes motion when the hardware confirms it, and any failure leaves the door locked.
 
 ### 🫀 [ECG Arrhythmia Classifier](https://github.com/AJAhmadi26/ECG-Deep-Learning-Project) — biosignals as images
 *fastai, PyTorch (ResNet-34), MIT-BIH, Hugging Face Spaces*
